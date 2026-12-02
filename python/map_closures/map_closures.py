@@ -139,9 +139,6 @@ class MapClosures:
             )
         return closures
 
-    def get_density_map_from_id(self, map_id: int) -> np.ndarray:
-        return self._pipeline._getDensityMapFromId(map_id)
-
     def get_ground_alignment_from_id(self, map_id: int) -> np.ndarray:
         return np.asarray(self._pipeline._getGroundAlignmentFromId(map_id))
 

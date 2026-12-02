@@ -96,7 +96,6 @@ void MapClosuresInterSession::Match(const int id,
     }
     hbst_binary_tree_->match(hbst_matchable, descriptor_matches_,
                              config_.hamming_distance_threshold);
-    density_maps_.emplace(id, std::move(density_map));
     ground_alignments_.emplace(id, T_ground);
 }
 

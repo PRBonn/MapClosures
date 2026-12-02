@@ -28,8 +28,6 @@
 
 #include <Eigen/Core>
 #include <memory>
-#include <opencv2/core.hpp>
-#include <opencv2/core/eigen.hpp>
 #include <vector>
 
 #include "map_closures/MapClosures.hpp"
@@ -68,13 +66,6 @@ PYBIND11_MODULE(map_closures_pybind, m) {
                  return std::make_shared<MapClosures>(config);
              }),
              "config"_a)
-        .def("_getDensityMapFromId",
-             [](MapClosures &self, const int &map_id) {
-                 const auto &density_map = self.getDensityMapFromId(map_id);
-                 Eigen::MatrixXf density_map_eigen;
-                 cv::cv2eigen(density_map.grid, density_map_eigen);
-                 return density_map_eigen;
-             })
         .def("_getGroundAlignmentFromId", &MapClosures::getGroundAlignmentFromId, "map_id"_a)
         .def("_GetBestClosure",
              py::overload_cast<int, const std::vector<Eigen::Vector3d> &>(

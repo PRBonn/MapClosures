@@ -100,10 +100,6 @@ public:
         return GetTopKClosures(query_id, local_map, voxel_means, voxel_normals, -1);
     }
 
-    const DensityMap &getDensityMapFromId(const int map_id) const {
-        return density_maps_.at(map_id);
-    }
-
     const Eigen::Matrix4d &getGroundAlignmentFromId(const int map_id) const {
         return ground_alignments_.at(map_id);
     }
@@ -123,7 +119,6 @@ protected:
 
     Config config_;
     Tree::MatchVectorMap descriptor_matches_;
-    std::unordered_map<int, DensityMap> density_maps_;
     std::unordered_map<int, Eigen::Matrix4d> ground_alignments_;
     std::unique_ptr<Tree> hbst_binary_tree_ = std::make_unique<Tree>();
     cv::Ptr<cv::DescriptorExtractor> orb_extractor_;
