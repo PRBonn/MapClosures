@@ -98,7 +98,6 @@ void MapClosures::MatchAndAddToDatabase(const int id,
                                    config_.hamming_distance_threshold,
                                    srrg_hbst::SplittingStrategy::SplitEven);
 
-    density_maps_.emplace(id, std::move(density_map));
     ground_alignments_.emplace(id, T_ground);
 }
 
@@ -137,7 +136,6 @@ void MapClosures::MatchAndAddToDatabase(const int id,
                                    config_.hamming_distance_threshold,
                                    srrg_hbst::SplittingStrategy::SplitEven);
 
-    density_maps_.emplace(id, std::move(density_map));
     ground_alignments_.emplace(id, T_ground);
 }
 
